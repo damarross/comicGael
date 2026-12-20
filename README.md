@@ -1,1 +1,1 @@
-# comicGael
+# ComicGael
