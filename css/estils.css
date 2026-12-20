@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;background:radial-gradient(ellipse at center,#254b45,#0b2228);color:#fff3d4;font:16px system-ui;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header,footer{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px}
+button,select{cursor:pointer;border:none;background:#ffcd68;color:#132f33;border-radius:30px;font:bold 24px system-ui;min-width:44px;min-height:44px}
+button:hover{filter:brightness(1.1)}
+button:disabled{opacity:.3;cursor:default}
+#home,select,#full{background:transparent;color:inherit}
+#home{font:bold clamp(16px,3vw,23px) Georgia}
+select{max-width:45vw;font-size:14px;background:#163639;padding:0 10px}
+#count{min-width:88px;text-align:center;font-weight:600}
+main{display:flex;justify-content:center;align-items:center;perspective:1600px;touch-action:pan-y pinch-zoom}
+.page,.cover{height:auto;aspect-ratio:3/4;width:min(94vw,73cqh);box-shadow:0 9px 28px #0005}
+main{container-type:size}
+main.double .page{width:min(48vw,73cqh)}
+.page{cursor:zoom-in;display:block}
+.cover{background:linear-gradient(125deg,#2c6956,#0b3739);border:5px double #f4c572;border-radius:3px 14px 14px 3px;color:#ffdf91;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;padding:3%;font: bold min(7vw,5cqh) Georgia}
+.cover strong{font-size:1.55em;line-height:1;color:#fff4d4}
+.cover small{font: bold .56em system-ui;letter-spacing:.13em;text-transform:uppercase}
+.cover span{font-size:.77em}
+.cover em{font: bold .65em system-ui;background:#ffcd68;color:#153538;padding:.6em 1em;border-radius:2em}
+dialog{background:#102526;padding:0;border:0;max-width:100vw;max-height:100dvh;overflow:auto}
+dialog img{width:max(155vw,900px);display:block}
+#close{position:fixed;right:14px;top:14px}
+@media(prefers-reduced-motion:no-preference){
+ .forward :last-child{transform-origin:left;animation:turn .38s ease-out}
+ .back :first-child{transform-origin:right;animation:turn .38s ease-out;--angle:65deg}
+ @keyframes turn{from{transform:rotateY(var(--angle,-65deg));opacity:.45}}
+}
+@media(max-height:500px){header,footer{padding:1px}}

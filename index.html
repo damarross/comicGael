@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les aventures de Gael, el petit ninja</title>
+  <link rel="stylesheet" href="css/estils.css">
+  <script defer src="volums/index.js"></script>
+  <script defer src="js/lector.js"></script>
+</head>
+<body>
+  <header>
+    <button id="home" title="Torna a la portada">Les aventures de Gael</button>
+    <select id="volume" aria-label="Tria el volum"></select>
+    <button id="full" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
+  </header>
+  <main id="book" aria-label="Còmic"></main>
+  <footer>
+    <button id="prev" aria-label="Anterior">←</button>
+    <span id="count" aria-live="polite"></span>
+    <button id="next" aria-label="Següent">→</button>
+  </footer>
+  <dialog><button id="close" aria-label="Tanca l’ampliació">×</button><img alt=""></dialog>
+</body>
+</html>
