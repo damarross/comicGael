@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAEL, EL PETIT NINJA I EL DRAC — CÒMIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verd-bosc: #4A7C59;
+      --terra-calida: #8B5E3C;
+      --taronja-aventura: #F2994A;
+      --crema-paper: #F7F3E3;
+      --tinta-fosca: #1E1E24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Comic Neue', cursive, sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(242, 153, 74, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(74, 124, 89, 0.18), transparent 45%),
+        linear-gradient(135deg, #2d241e 0%, #1E1E24 100%);
+      color: var(--tinta-fosca);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--crema-paper);
+      border: 4px solid var(--tinta-fosca);
+      border-radius: 14px;
+      padding: 8px 16px;
+      box-shadow: 0 5px 0 var(--tinta-fosca);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      background: var(--taronja-aventura);
+      color: var(--tinta-fosca);
+      font-family: 'Bangers', cursive;
+      font-size: 1.35rem;
+      letter-spacing: 1px;
+      padding: 2px 10px;
+      border: 3px solid var(--tinta-fosca);
+      border-radius: 8px;
+      box-shadow: 2px 2px 0 var(--tinta-fosca);
+    }
+
+    h1 {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(1.25rem, 3.5vw, 1.65rem);
+      letter-spacing: 1.2px;
+      color: var(--tinta-fosca);
+    }
+
+    .btn {
+      font-family: 'Comic Neue', cursive;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border: 3px solid var(--tinta-fosca);
+      border-radius: 10px;
+      background: var(--taronja-aventura);
+      color: var(--tinta-fosca);
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--tinta-fosca);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--tinta-fosca);
+    }
+
+    .btn-secondary {
+      background: var(--verd-bosc);
+      color: #fff;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--tinta-fosca);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 0 4px 0 var(--tinta-fosca);
+    }
+
+    /* Escenari 3D */
+    .stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 2200px;
+      padding: 12px 0;
+    }
+
+    .book-wrapper {
+      position: relative;
+      width: min(94vw, 900px);
+      height: min(74dvh, 640px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-spread {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--crema-paper);
+      border: 5px solid var(--tinta-fosca);
+      border-radius: 12px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        inset 0 0 24px rgba(139, 94, 60, 0.18);
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transform: rotateY(-12deg) scale(0.96);
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-spread.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: rotateY(0deg) scale(1);
+      z-index: 2;
+    }
+
+    .page-spread.single-cover {
+      grid-template-columns: 1fr;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Llom central de revista */
+    .page-spread:not(.single-cover)::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 26px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to right,
+        rgba(30, 30, 36, 0) 0%,
+        rgba(30, 30, 36, 0.22) 48%,
+        rgba(30, 30, 36, 0.36) 50%,
+        rgba(30, 30, 36, 0.22) 52%,
+        rgba(30, 30, 36, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .sheet {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--crema-paper);
+    }
+
+    .sheet img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 3px solid var(--tinta-fosca);
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .page-num {
+      position: absolute;
+      bottom: 16px;
+      background: var(--crema-paper);
+      border: 2px solid var(--tinta-fosca);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 2px 0 var(--tinta-fosca);
+      z-index: 5;
+    }
+
+    .sheet.left .page-num { left: 16px; }
+    .sheet.right .page-num { right: 16px; }
+
+    /* Portada i contraportada */
+    .cover-box {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, var(--verd-bosc) 0%, #2d4e37 100%);
+      border: 4px solid var(--tinta-fosca);
+      border-radius: 8px;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      color: var(--crema-paper);
+    }
+
+    .cover-tag {
+      background: var(--taronja-aventura);
+      color: var(--tinta-fosca);
+      font-family: 'Bangers', cursive;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      padding: 4px 14px;
+      border: 3px solid var(--tinta-fosca);
+      border-radius: 8px;
+      transform: rotate(-2deg);
+    }
+
+    .cover-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2.3rem, 6vw, 3.6rem);
+      line-height: 1.04;
+      letter-spacing: 2px;
+      text-shadow: 4px 4px 0 var(--tinta-fosca);
+    }
+
+    .cover-sub {
+      font-size: 1.08rem;
+      font-weight: 700;
+      background: var(--crema-paper);
+      color: var(--tinta-fosca);
+      padding: 10px 16px;
+      border: 3px solid var(--tinta-fosca);
+      border-radius: 10px;
+      box-shadow: 3px 3px 0 var(--tinta-fosca);
+    }
+
+    footer {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--crema-paper);
+      border: 4px solid var(--tinta-fosca);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 5px 0 var(--tinta-fosca);
+    }
+
+    .indicator {
+      font-family: 'Bangers', cursive;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      min-width: 130px;
+      text-align: center;
+    }
+
+    /* En mòbil vertical, vista còmoda d'1 pàgina */
+    @media (max-width: 720px) {
+      .book-wrapper {
+        height: 72dvh;
+      }
+      .page-spread {
+        grid-template-columns: 1fr;
+      }
+      .page-spread:not(.single-cover)::after {
+        display: none;
+      }
+      .hide-on-mobile {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">NÚM. 1</div>
+      <h1>GAEL, EL PETIT NINJA I EL DRAC</h1>
+    </div>
+    <button class="btn btn-light" onclick="toggleFullscreen()">PANTALLA COMPLETA</button>
+  </header>
+
+  <main class="stage" id="swipeArea">
+    <div class="book-wrapper" id="book"></div>
+  </main>
+
+  <footer>
+    <button class="btn btn-secondary" id="prevBtn" onclick="prevPage()">◀ ANTERIOR</button>
+    <div class="indicator" id="indicator">PORTADA</div>
+    <button class="btn btn-secondary" id="nextBtn" onclick="nextPage()">SEGÜENT ▶</button>
+  </footer>
+
+  <script>
+    const pages = [
+      'volums/001.webp',
+      'volums/002.webp',
+      'volums/003.webp',
+      'volums/004.webp',
+      'volums/005.webp',
+      'volums/006.webp'
+    ];
+
+    let isMobile = window.innerWidth <= 720;
+    let currentStep = 0;
+    let totalSteps = 0;
+
+    function buildBook() {
+      const book = document.getElementById('book');
+      book.innerHTML = '';
+
+      // Portada
+      book.innerHTML += `
+        <div class="page-spread single-cover" data-step="0">
+          <div class="sheet">
+            <div class="cover-box">
+              <div class="cover-tag">EDICIÓ ESPECIAL DE LECTURA</div>
+              <div class="cover-title">GAEL,<br/>EL PETIT NINJA<br/>I EL DRAC</div>
+              <div class="cover-sub">
+                CÒMIC D'AVENTURES EN MAJÚSCULES<br/>
+                PREM «SEGÜENT» PER A COMENÇAR!
+              </div>
+            </div>
+          </div>
+        </div>`;
+
+      if (isMobile) {
+        // 1 pàgina per pantalla en mòbil vertical
+        pages.forEach((src, i) => {
+          book.innerHTML += `
+            <div class="page-spread single-cover" data-step="${i + 1}">
+              <div class="sheet">
+                <img src="${src}" alt="Pàgina ${i + 1}" />
+                <div class="page-num">PÀG. ${i + 1}</div>
+              </div>
+            </div>`;
+        });
+        totalSteps = pages.length + 2;
+      } else {
+        // 2 pàgines obertes (mode revista) en ordinador / tauleta / mòbil horitzontal
+        for (let i = 0; i < pages.length; i += 2) {
+          const stepIndex = (i / 2) + 1;
+          book.innerHTML += `
+            <div class="page-spread" data-step="${stepIndex}">
+              <div class="sheet left">
+                <img src="${pages[i]}" alt="Pàgina ${i + 1}" />
+                <div class="page-num">PÀG. ${i + 1}</div>
+              </div>
+              <div class="sheet right">
+                ${pages[i + 1] ? `<img src="${pages[i + 1]}" alt="Pàgina ${i + 2}" /><div class="page-num">PÀG. ${i + 2}</div>` : ''}
+              </div>
+            </div>`;
+        }
+        totalSteps = Math.ceil(pages.length / 2) + 2;
+      }
+
+      // Contraportada
+      book.innerHTML += `
+        <div class="page-spread single-cover" data-step="${totalSteps - 1}">
+          <div class="sheet">
+            <div class="cover-box" style="background: linear-gradient(160deg, var(--terra-calida) 0%, #4e331f 100%);">
+              <div class="cover-tag">CAPÍTOL 1 COMPLETAT!</div>
+              <div class="cover-title">CONTINUARÀ...</div>
+              <div class="cover-sub">
+                GAEL, EL DRAC I EL RATOLINET<br/>
+                TORNARAN MOLT PRONTE!
+              </div>
+              <button class="btn" onclick="goToStep(0)">TORNAR A LA PORTADA</button>
+            </div>
+          </div>
+        </div>`;
+
+      if (currentStep >= totalSteps) currentStep = totalSteps - 1;
+      updateView();
+    }
+
+    function updateView() {
+      document.querySelectorAll('.page-spread').forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentStep);
+      });
+
+      const ind = document.getElementById('indicator');
+      if (currentStep === 0) {
+        ind.textContent = 'PORTADA';
+      } else if (currentStep === totalSteps - 1) {
+        ind.textContent = 'FINAL';
+      } else if (isMobile) {
+        ind.textContent = `PÀGINA ${currentStep}`;
+      } else {
+        const p1 = (currentStep - 1) * 2 + 1;
+        const p2 = p1 + 1;
+        ind.textContent = `PÀGINES ${p1} - ${p2}`;
+      }
+
+      document.getElementById('prevBtn').disabled = currentStep === 0;
+      document.getElementById('nextBtn').disabled = currentStep === totalSteps - 1;
+    }
+
+    function prevPage() {
+      if (currentStep > 0) {
+        currentStep--;
+        updateView();
+      }
+    }
+
+    function nextPage() {
+      if (currentStep < totalSteps - 1) {
+        currentStep++;
+        updateView();
+      }
+    }
+
+    function goToStep(step) {
+      currentStep = step;
+      updateView();
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Navegació amb teclat
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextPage();
+      if (e.key === 'ArrowLeft') prevPage();
+    });
+
+    // Navegació lliscant amb el dit al mòbil (swipe)
+    let touchStartX = 0;
+    const swipeArea = document.getElementById('swipeArea');
+    swipeArea.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    swipeArea.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (diff < -45) nextPage();
+      if (diff > 45) prevPage();
+    }, { passive: true });
+
+    // Reconstruïx si es gira el mòbil (vertical ↔ horitzontal)
+    window.addEventListener('resize', () => {
+      const nowMobile = window.innerWidth <= 720;
+      if (nowMobile !== isMobile) {
+        isMobile = nowMobile;
+        buildBook();
+      }
+    });
+
+    buildBook();
+  </script>
+</body>
+</html>
